@@ -4,31 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>水滸傳 SHZ.212</title>
-    <script type="module" crossorigin src="./assets/index-mi9XdTmj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Jkt5dWxI.css">
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-CL_r_oAk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CooWOAUr.css">
   </head>
   <body>
+    <!-- 舞台畫布（PixiJS）：鋪滿視窗，墊在 HUD 底下 -->
+    <div id="stage-canvas"></div>
+
     <div id="app">
       <header class="topbar">
-        <h1>水滸傳</h1>
-        <span class="demo-tag hidden" id="demo-tag" title="遊戲邏輯在瀏覽器內執行，僅供展示">展示版</span>
-        <div class="player">
+        <div class="chip">
           <span id="player-name"></span>
-          <span class="gold-label">金幣</span>
+          <span class="demo-tag hidden" id="demo-tag" title="遊戲邏輯在瀏覽器內執行，僅供展示">展示版</span>
+        </div>
+        <div class="gold-box">
+          <span class="coin-icon"></span>
           <span id="gold">—</span>
         </div>
-        <button id="btn-paytable" class="ghost">賠率表</button>
-        <button id="btn-reset" class="ghost hidden">重置</button>
+        <div class="top-actions">
+          <button id="btn-paytable" class="ghost">賠率表</button>
+          <button id="btn-mute" class="ghost" title="音效開關">音效</button>
+          <button id="btn-reset" class="ghost hidden">重置</button>
+        </div>
       </header>
 
-      <main class="stage">
-        <div class="line-badges left" id="badges-left"></div>
-        <div class="reels-frame">
-          <div class="reels" id="reels"></div>
-          <svg class="paylines" id="paylines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg>
-        </div>
-        <div class="line-badges right" id="badges-right"></div>
-      </main>
+      <!-- 舞台在畫布上的位置由這塊區域決定 -->
+      <main class="stage-slot" id="stage-slot"></main>
 
       <section class="win-banner" id="win-banner"></section>
 
@@ -49,27 +51,9 @@
           <span class="buy-title">購買小瑪莉</span>
           <span class="buy-price" id="buy-price"></span>
         </button>
-        <button id="btn-auto" class="ghost">自動</button>
-        <button id="btn-spin" class="spin">開始</button>
+        <button id="btn-auto" class="ghost auto">自動</button>
+        <button id="btn-spin" class="spin"><span>開始</span></button>
       </footer>
-    </div>
-
-    <!-- Bonus 小瑪莉 -->
-    <div class="overlay hidden" id="bonus">
-      <div class="bonus-board">
-        <div class="ring" id="ring"></div>
-        <div class="bonus-center">
-          <div class="bonus-title">小瑪莉 <span id="bonus-times"></span></div>
-          <div class="bonus-rules">
-            <span>左三同 ×20</span><span>四同 ×500</span><span>右三同 ×20</span>
-          </div>
-          <div class="inner-reels" id="inner"></div>
-          <div class="bonus-info">
-            <div><span class="label">本局</span><span id="bonus-win">0</span></div>
-            <div><span class="label">累計</span><span id="bonus-total">0</span></div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="overlay hidden" id="paytable">
@@ -86,7 +70,17 @@
       </div>
     </div>
 
-    <div class="overlay hidden" id="loading"><div class="loading-text">準備牌庫中…</div></div>
+    <div class="overlay hidden" id="dialog">
+      <div class="dialog-card">
+        <p id="dialog-text"></p>
+        <div class="dialog-actions">
+          <button id="dialog-cancel" class="ghost">取消</button>
+          <button id="dialog-ok" class="primary">確定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="loading"><div class="loading-text" id="loading-text">載入中…</div></div>
     <div class="toast hidden" id="toast"></div>
   </body>
 </html>
